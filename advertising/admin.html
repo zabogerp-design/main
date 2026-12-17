@@ -1,18 +1,18 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manage ads | Townhouses</title>
 <style>body{font:16px system-ui;color:#132f4a;background:#f3f6fa;margin:5vh auto;padding:16px;max-width:720px}a{color:#174f80}form,article{background:white;padding:18px;border-radius:12px;margin:10px 0}article{display:flex;align-items:center;justify-content:space-between;gap:12px}small{display:block;color:#506379;margin-top:4px}input,button{font:inherit;padding:11px;border:1px solid #94a7ba;border-radius:7px}input{display:block;width:100%;box-sizing:border-box;margin:6px 0 18px}button{background:#153b61;color:white;cursor:pointer;min-width:102px}button[aria-checked=true]{background:#096748}button[aria-checked=false]{background:#58616c}button:disabled{opacity:.6}#out{float:right}</style>
 <a href="./">← Advertising</a><button hidden id="out">Sign out</button><h1>Manage ads</h1>
-<form id="login"><label>Provider email<input type="email" autocomplete="username" required id="mail"></label><label>Password<input type="password" autocomplete="current-password" required id="pw"></label><button>Sign in</button></form>
+<form id="login" hidden><label>Provider email<input type="email" autocomplete="username" required id="mail"></label><label>Password<input type="password" autocomplete="current-password" required id="pw"></label><button>Sign in</button></form>
 <p role="status" id="msg"></p><main></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.117.3';
-const db=createClient('https://fudujpxplvlrcwtdcaas.supabase.co','sb_publishable_cDLWnKhbvN-hPrwhbgBXcQ_dTgQApP0',{auth:{persistSession:false,detectSessionInUrl:false}});
+const db=createClient('https://fudujpxplvlrcwtdcaas.supabase.co','sb_publishable_cDLWnKhbvN-hPrwhbgBXcQ_dTgQApP0',{auth:{persistSession:true,storageKey:"thouses-admin-auth",detectSessionInUrl:false}});
 const $=id=>document.getElementById(id),form=$('login'),msg=$('msg'),main=document.querySelector('main');
-$('out').onclick=async()=>{main.replaceChildren();await db.auth.signOut({scope:'local'});location.reload()};
-form.onsubmit=async e=>{
- e.preventDefault();form.querySelector('button').disabled=true;msg.textContent='Signing in…';
+$('out').onclick=async()=>{main.replaceChildren();await db.auth.signOut({scope:'local'});location.replace('/advertising/login.html')};
+async function loadAdmin(){
+ msg.textContent='Checking administrator access…';
  try{
- const {data,error}=await db.auth.signInWithPassword({email:$('mail').value.trim(),password:$('pw').value});$('pw').value='';
- if(error)throw Error('Sign-in failed. Check your Provider email and password.');
+ const {data,error}=await db.auth.getUser();
+ if(error||!data.user){location.replace('/advertising/login.html');return;}
  const admin=await db.from('advertising_admins').select('user_id').eq('user_id',data.user.id).maybeSingle();
  if(!admin.data){await db.auth.signOut({scope:'local'});throw Error('Could not verify advertising administrator access.')}
  const result=await db.from('advertising_advertisers').select('id,business_name,active,placement,advertising_categories(name)').order('display_order');
@@ -28,6 +28,7 @@ form.onsubmit=async e=>{
  if(r.error)throw r.error;a.active=r.data.active;paint();msg.textContent=a.business_name+' is now '+b.textContent.toLowerCase()+'.';
  }catch{msg.textContent='Change could not be verified. Sign in again to reload.';alert(msg.textContent)}finally{b.disabled=false}};
  row.append(label,b);main.append(row)}
- }catch(err){msg.textContent=err.message}finally{form.querySelector('button').disabled=false}
-};
+ }catch(err){msg.textContent=err.message}
+}
+loadAdmin();
 </script></html>
