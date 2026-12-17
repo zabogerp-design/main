@@ -79,11 +79,11 @@ function ad(c,a,parent=root){const card=el('article','',parent);card.className='
 try{
  const result=await db.from('advertising_advertisers').select('*,advertising_categories(name,display_order)').in('placement',['both','services']).eq('active',true).order('display_order');
  if(result.error)throw result.error;
- const acPhotos=["https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85"];
+ const acPhotos=["https://climatelink.com.au/wp-content/uploads/2025/08/Split-System-Installation-Brisbane9-1024x683-1.webp","https://www.alroair.com.au/wp-content/uploads/2024/10/ducted-ac-installation-arundel-768x1024.jpg","https://alignair.com.au/wp-content/uploads/2026/09/Airconditioner-Fault-Finding-Repairs-2.jpg","https://hkele.com.hk/image/blog/article/air-conditioner-mounted-white-wall.jpg","https://swind.com.au/wp-content/uploads/2026/09/swind-hero-three-outdoors.webp","https://repare.com.au/wp-content/uploads/2024/09/external-ducted-unit-300x189.jpg","https://inriver-prod-pim-product-updates-s3.s3.amazonaws.com/L/2159935.jpg"];
  let grid,acPhotoIndex=0;
  for(const a of result.data.sort((x,y)=>x.advertising_categories.display_order-y.advertising_categories.display_order)){
  const c=a.advertising_categories,small=c.name==='Air conditioning';
- if(small&&!grid){grid=el('section','',root);grid.className='ac-grid'}
+ if(small&&!grid){const group=el('div','',root);group.className='food-banner ac-banner';grid=el('section','',group);grid.className='ac-grid';const placement=el('a','Put your link here',group);placement.className='food-placement';placement.href='/advertising/';}
  const parent=small?grid:root;
  let card;
  if(small&&safeURL(a.website)&&a.phone){
