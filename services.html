@@ -50,7 +50,7 @@ try{
  let card;
  if(a.logo_url?.startsWith('data:image/svg+xml,')){
  card=el('article','',parent);card.className='service-card example-slot'+(small?'':' service-banner');if(small)card.style.aspectRatio='2/1';
- const img=el('img','',card);img.src=a.logo_url;img.alt=a.business_name+' — sample '+c.name+' ad';
+ const website=safeURL(a.website);let imageParent=card;if(website){imageParent=el('a','',card);imageParent.href=website;imageParent.target='_blank';imageParent.rel='noopener noreferrer';imageParent.style.cssText='display:block;width:100%;height:100%;cursor:pointer';imageParent.onclick=()=>track(a.id,'website');imageParent.setAttribute('aria-label','Visit '+a.business_name+' website');}const img=el('img','',imageParent);img.src=a.logo_url;img.alt=a.business_name+' — '+c.name+' advertisement';
  }else if(a.placement==='services'&&safeURL(a.website)&&['Gardening','Food'].includes(c.name)){
  const garden=c.name==='Gardening';card=el('div','',parent);card.className='food-banner'+(garden?' josh-banner':'');
  const link=el('a','',card);link.href=safeURL(a.website);link.target='_blank';link.rel='noopener noreferrer';link.className='momo';link.onclick=()=>track(a.id,'website');
