@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manage ads | Townhouses</title>
+<style>body{font:16px system-ui;color:#132f4a;background:#f3f6fa;margin:5vh auto;padding:16px;max-width:720px}a{color:#174f80}form,article{background:white;padding:18px;border-radius:12px;margin:10px 0}article{display:flex;align-items:center;justify-content:space-between;gap:12px}small{display:block;color:#506379;margin-top:4px}input,button{font:inherit;padding:11px;border:1px solid #94a7ba;border-radius:7px}input{display:block;width:100%;box-sizing:border-box;margin:6px 0 18px}button{background:#153b61;color:white;cursor:pointer;min-width:102px}button[aria-checked=true]{background:#096748}button[aria-checked=false]{background:#58616c}button:disabled{opacity:.6}#out{float:right}</style>
+<a href="./">← Advertising</a><button hidden id="out">Sign out</button><h1>Manage ads</h1>
+<form id="login"><label>Provider email<input type="email" autocomplete="username" required id="mail"></label><label>Password<input type="password" autocomplete="current-password" required id="pw"></label><button>Sign in</button></form>
+<p role="status" id="msg"></p><main></main>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.117.3';
+const db=createClient('https://fudujpxplvlrcwtdcaas.supabase.co','sb_publishable_cDLWnKhbvN-hPrwhbgBXcQ_dTgQApP0',{auth:{persistSession:false,detectSessionInUrl:false}});
+const $=id=>document.getElementById(id),form=$('login'),msg=$('msg'),main=document.querySelector('main');
+$('out').onclick=async()=>{main.replaceChildren();await db.auth.signOut({scope:'local'});location.reload()};
+form.onsubmit=async e=>{
+ e.preventDefault();form.querySelector('button').disabled=true;msg.textContent='Signing in…';
+ try{
+ const {data,error}=await db.auth.signInWithPassword({email:$('mail').value.trim(),password:$('pw').value});$('pw').value='';
+ if(error)throw Error('Sign-in failed. Check your Provider email and password.');
+ const admin=await db.from('advertising_admins').select('user_id').eq('user_id',data.user.id).maybeSingle();
+ if(!admin.data){await db.auth.signOut({scope:'local'});throw Error('Could not verify advertising administrator access.')}
+ const result=await db.from('advertising_advertisers').select('id,business_name,active,placement,advertising_categories(name)').order('display_order');
+ if(result.error)throw Error('Could not load ads. Please try again.');
+ form.hidden=true;$('out').hidden=false;msg.textContent='Select Visible or Hidden to change an ad. Changes save immediately.';
+ for(const a of result.data){
+ const row=document.createElement('article'),label=document.createElement('div'),sub=document.createElement('small'),b=document.createElement('button');
+ label.textContent=a.business_name;sub.textContent=a.advertising_categories.name+' · '+({both:'Advertising and Services',advertising:'Advertising',services:'Services'})[a.placement];label.append(sub);
+ b.setAttribute('role','switch');b.setAttribute('aria-label',a.business_name+' visibility');
+ function paint(){b.textContent=a.active?'Visible':'Hidden';b.setAttribute('aria-checked',String(a.active))}
+ paint();b.onclick=async()=>{b.disabled=true;try{
+ const r=await db.from('advertising_advertisers').update({active:!a.active}).eq('id',a.id).eq('active',a.active).select('active').single();
+ if(r.error)throw r.error;a.active=r.data.active;paint();msg.textContent=a.business_name+' is now '+b.textContent.toLowerCase()+'.';
+ }catch{msg.textContent='Change could not be verified. Sign in again to reload.';alert(msg.textContent)}finally{b.disabled=false}};
+ row.append(label,b);main.append(row)}
+ }catch(err){msg.textContent=err.message}finally{form.querySelector('button').disabled=false}
+};
+</script></html>
