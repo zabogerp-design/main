@@ -56,7 +56,7 @@ try{
  const link=el('a','',card);link.href=safeURL(a.website);link.target='_blank';link.rel='noopener noreferrer';link.className='momo';link.onclick=()=>track(a.id,'website');
  el('span',garden?'LOCAL LAWN MOWING':'KOREAN FRIED CHICKEN',link);el('strong',a.business_name,link);el('span',a.description,link);el('b',garden?a.phone+' · Visit Josh ↗':'Visit '+a.business_name+' ↗',link);
  }else{ad(c,a,parent);card=parent.lastElementChild;}
- const placement=el('a','Put your ad here',card);placement.className='placement-link'+(card.classList.contains('food-banner')?' food-placement':'');const publicView=document.getElementById('accounts').hidden;placement.href='/advertising/';placement.target=publicView?'_blank':'_self';placement.rel='noopener noreferrer';
+ const placement=el('a','Put your ad here',card);placement.className='placement-link'+(card.classList.contains('food-banner')?' food-placement':'');const publicView=!new URLSearchParams(location.search).has('advertising');placement.href='/advertising/';placement.target=publicView?'_blank':'_self';placement.rel='noopener noreferrer';
  card.dataset.id=a.id;observer?.observe(card)
  }
  status.textContent=result.data.length?'':'No advertisements currently available.';
