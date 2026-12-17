@@ -38,6 +38,23 @@
 .ac-ad .ac-label{font:700 1.05cqw system-ui;letter-spacing:.1em;color:#9be9ed}.ac-ad h3{font:800 2.1cqw/1.06 system-ui;margin:.7cqw 0}.ac-ad p{font:400 1.22cqw/1.25 system-ui;margin:.3cqw 0 .6cqw;max-width:100%}
 .ac-ad a{color:white;text-decoration:none}.ac-ad .ac-phone{font:800 1.8cqw/1.2 system-ui;color:#a4f1eb;margin-top:.3cqw}.ac-ad .ac-web{font:500 1.18cqw/1.2 system-ui;margin-top:.5cqw;text-decoration:underline;text-underline-offset:3px}
 .ac-ad.featured h3{font-size:3.7cqw}.ac-ad.featured p{font-size:1.7cqw;margin:1.2cqw 0}.ac-ad.featured .ac-phone{font-size:2.6cqw;margin-top:1.6cqw}.ac-ad.featured .ac-web{font-size:1.5cqw}.ac-ad a:focus-visible{outline:2px solid white;outline-offset:3px}
+
+/* One full-height third and two columns of three photo advertisements. */
+.ac-grid{grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-flow:column;aspect-ratio:3}
+.ac-ad{position:relative;isolation:isolate;overflow:hidden;padding:1.15cqw 1.6cqw;background:#123c49!important;gap:0}
+.ac-ad:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--ac-photo) center/cover no-repeat}
+.ac-ad:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,32,43,.98) 10%,rgba(6,32,43,.88) 48%,rgba(6,32,43,.24))}
+.ac-ad.featured{grid-row:span 3;padding:2.4cqw;justify-content:center}
+.ac-ad.featured:after{background:linear-gradient(90deg,rgba(6,42,53,.96),rgba(6,42,53,.6))}
+.ac-ad .ac-label{font-size:.85cqw;letter-spacing:.08em}
+.ac-ad h3{font-size:1.8cqw;line-height:1.05;margin:.35cqw 0 .45cqw;max-width:100%;text-wrap:balance}
+.ac-ad:not(.featured) p{display:none}
+.ac-ad .ac-phone{font-size:1.65cqw;line-height:1.12;margin:.1cqw 0;color:#bcf3eb}
+.ac-ad .ac-web{font-size:1.05cqw;margin-top:.35cqw;overflow-wrap:anywhere}
+.ac-ad.featured .ac-label{font-size:1.05cqw}.ac-ad.featured h3{font-size:3.7cqw;margin:1cqw 0}.ac-ad.featured p{font-size:1.65cqw;line-height:1.4;margin:1cqw 0}
+.ac-ad.featured .ac-phone{font-size:2.6cqw;border-radius:999px;background:#a4f1eb;color:#073947;padding:.65cqw 1cqw;margin-top:1.4cqw}
+.ac-ad.featured .ac-web{font-size:1.45cqw;margin-top:1cqw}
+@media(max-width:600px){.ac-grid{aspect-ratio:auto;min-height:390px}.ac-ad{padding:8px}.ac-ad .ac-label{font-size:8px}.ac-ad h3{font-size:14px}.ac-ad .ac-phone{font-size:12px}.ac-ad .ac-web{font-size:10px}.ac-ad.featured{padding:10px}.ac-ad.featured h3{font-size:22px;overflow-wrap:anywhere}.ac-ad.featured p{font-size:12px}.ac-ad.featured .ac-phone{font-size:14px;padding:6px}.ac-ad.featured .ac-web{font-size:11px}.ac-ad.featured .ac-label{font-size:8px}}
 </style></head><body>
 <nav class="portal-nav" aria-label="Navigation"><a href="/services.html">Services</a><a href="/advertising/login.html">Login</a></nav>
 <script>
@@ -62,7 +79,8 @@ function ad(c,a,parent=root){const card=el('article','',parent);card.className='
 try{
  const result=await db.from('advertising_advertisers').select('*,advertising_categories(name,display_order)').in('placement',['both','services']).eq('active',true).order('display_order');
  if(result.error)throw result.error;
- let grid;
+ const acPhotos=["https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85"];
+ let grid,acPhotoIndex=0;
  for(const a of result.data.sort((x,y)=>x.advertising_categories.display_order-y.advertising_categories.display_order)){
  const c=a.advertising_categories,small=c.name==='Air conditioning';
  if(small&&!grid){grid=el('section','',root);grid.className='ac-grid'}
@@ -70,6 +88,7 @@ try{
  let card;
  if(small&&safeURL(a.website)&&a.phone){
  card=el('article','',parent);card.className='ac-ad'+(a.id==='998d438b-3bc5-4baf-ac85-73889c344189'?' featured':'');
+ card.style.setProperty('--ac-photo','url("'+acPhotos[acPhotoIndex++%acPhotos.length]+'")');
  el('span','AIR CONDITIONING',card).className='ac-label';el('h3',a.business_name,card);el('p',a.description,card);
  const phone=el('a',a.phone,card);phone.className='ac-phone';phone.href='tel:'+a.phone.replace(/[^+0-9]/g,'');phone.onclick=()=>track(a.id,'call');
  const web=el('a',new URL(a.website).hostname.replace(/^www\./,''),card);web.className='ac-web';web.href=safeURL(a.website);web.target='_blank';web.rel='noopener noreferrer';web.onclick=()=>track(a.id,'website');
