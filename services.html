@@ -15,20 +15,29 @@
 .example-slot{position:relative}.example-slot .placement-link{position:absolute;right:3%;bottom:6%;z-index:1;color:#fff;background:rgba(0,0,0,.84);border:1px solid #fff;padding:7px 12px;border-radius:5px;text-decoration:none;font-weight:700;font-size:clamp(10px,1.5vw,16px);line-height:1.1;white-space:nowrap}.food-layout .placement-link{right:3%;bottom:5%;padding:3px 5px;font-size:clamp(8px,1vw,12px)}.placement-link:hover,.placement-link:focus-visible{text-decoration:underline;background:#071B33}
 @media(max-width:540px){.portal-nav a{flex:1 1 auto;width:auto;font-size:clamp(12px,3.3vw,15px);padding:15px 4px}}
 </style></head><body>
-<nav class="portal-nav" aria-label="Main navigation">
+<nav id="services" class="portal-nav" aria-label="Main navigation">
 <a href="/">Home</a><a href="./services.html" aria-current="page">Services</a>
 </nav>
 <script>
-const community = new URLSearchParams(location.search).get('from');
+
 const nav = document.querySelector('.portal-nav');
 const origins = new Map([
   ['stewartglen','https://stewartglen.thouses.com.au/'],
   ['kuranda','https://kuranda.thouses.com.au/']
 ]);
+const source = document.referrer ? new URL(document.referrer).origin : '';
+const incoming = [...origins].find(([,url]) => new URL(url).origin === source)?.[0];
+const community = history.state?.community || incoming ||
+  (source === location.origin ? sessionOrigin() : null);
+function sessionOrigin() {
+  try { return sessionStorage.getItem('community'); } catch { return null; }
+}
 if (origins.has(community)) {
+  history.replaceState({community}, '', location.pathname);
+  try { sessionStorage.setItem('community',community); } catch {}
   const originURL = origins.get(community);
   nav.children[0].href = originURL;
-  nav.children[1].href += '?from=' + community;
+  nav.children[1].href = '#services';
   if (community === 'stewartglen') {
     for (const [label,path] of [['Contacts','contacts.html'],['Info','complex-info.html']]) {
       const link = document.createElement('a');
