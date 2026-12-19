@@ -56,7 +56,7 @@ async function route(){
  if(!admin&&!rep?.active){$('pending').hidden=false;status('');return}
  $('welcome').textContent=admin?'Advertising sales administration':'Welcome, '+rep.display_name;
  $('intro').textContent=admin?'Manage sales representatives, enquiries, reservations, receipts and commissions.':'Track your advertising referrals, bookings and commissions.';
- $('referral').hidden=admin;$('rep-admin').hidden=!admin;
+ $('referral').hidden=admin;$('rep-pricing').hidden=admin;$('rep-admin').hidden=!admin;
  $('lead-heading').textContent=admin?'All referrals & bookings':'My referrals & bookings';
  if(!admin){const link=new URL('/advertising/',location.origin);link.searchParams.set('ref',rep.referral_code);$('ref-link').value=link.href;$('open-link').href=link.href}
  await refresh();$('portal').hidden=false;
