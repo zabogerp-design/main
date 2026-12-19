@@ -5,7 +5,7 @@
 <p role="status" id="msg"></p><main></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.117.3';
-const db=createClient('https://fudujpxplvlrcwtdcaas.supabase.co','sb_publishable_cDLWnKhbvN-hPrwhbgBXcQ_dTgQApP0',{auth:{persistSession:true,storageKey:"thouses-admin-auth",detectSessionInUrl:false}});
+const db=createClient('https://pulbcpjwxliwnmkiyfhe.supabase.co','sb_publishable_ljmRZCY1QvS4G64eDgTuUQ_GfWXky0x',{auth:{persistSession:true,storageKey:"thouses-admin-auth-coordinator",detectSessionInUrl:false}});
 const $=id=>document.getElementById(id),form=$('login'),msg=$('msg'),main=document.querySelector('main');
 $('out').onclick=async()=>{main.replaceChildren();await db.auth.signOut({scope:'local'});location.replace('/advertising/login.html')};
 async function loadAdmin(){

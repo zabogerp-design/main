@@ -1,5 +1,5 @@
 let createClient;try{({createClient}=await import('https://esm.sh/@supabase/supabase-js@2.117.3'));}catch(e){document.getElementById('status').textContent='The secure sign-in service could not load. Refresh this page and try again.';throw e;}
-const db=createClient('https://fudujpxplvlrcwtdcaas.supabase.co',"sb_publishable_cDLWnKhbvN-hPrwhbgBXcQ_dTgQApP0",{auth:{storageKey:'thouses-admin-auth',detectSessionInUrl:false}});
+const db=createClient('https://pulbcpjwxliwnmkiyfhe.supabase.co',"sb_publishable_ljmRZCY1QvS4G64eDgTuUQ_GfWXky0x",{auth:{storageKey:'thouses-admin-auth-coordinator',detectSessionInUrl:false}});
 const $=id=>document.getElementById(id);
 const t=n=>'advertising_sales_'+n;
 const money=c=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(c/100);

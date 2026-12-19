@@ -46,7 +46,7 @@ try{
  if(!window.isSecureContext||!window.PublicKeyCredential){say('This browser needs HTTPS and passkey support. Open this page in an up-to-date browser on your phone or computer.');}
  else{
  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.117.3');
- adminDb=createClient('https://fudujpxplvlrcwtdcaas.supabase.co','sb_publishable_cDLWnKhbvN-hPrwhbgBXcQ_dTgQApP0',{auth:{storageKey:'thouses-admin-auth',detectSessionInUrl:false}});
+ adminDb=createClient('https://pulbcpjwxliwnmkiyfhe.supabase.co','sb_publishable_ljmRZCY1QvS4G64eDgTuUQ_GfWXky0x',{auth:{storageKey:'thouses-admin-auth-coordinator',detectSessionInUrl:false}});
  db=createClient('https://sqjydfhvrorbfjbbrpwj.supabase.co','sb_publishable_mSBO8UtglI1Ki10Xa3plxQ_SIKVUiIo',{auth:{experimental:{passkey:true},storageKey:'thouses-advertiser-auth'}});
  const {data:{user}}=await db.auth.getUser();if(user){if(!await showAccount())await reset();}else say('');lock(false);
  }

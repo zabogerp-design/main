@@ -11,7 +11,7 @@ if(code!==null){
   pending=true;submit.disabled=true;notice.textContent='Sending your enquiry…';
   try{
    const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.117.3');
-   const db=createClient('https://fudujpxplvlrcwtdcaas.supabase.co',"sb_publishable_cDLWnKhbvN-hPrwhbgBXcQ_dTgQApP0",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+   const db=createClient('https://pulbcpjwxliwnmkiyfhe.supabase.co',"sb_publishable_ljmRZCY1QvS4G64eDgTuUQ_GfWXky0x",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
    const d=new FormData(form);
    const {error}=await db.from('advertising_sales_leads').insert({referral_code:code,business_name:String(d.get('business')).trim(),contact_name:String(d.get('name')).trim(),email:String(d.get('email')).trim(),phone:d.get('phone')||null,requested_format:d.get('format')||null,requested_duration:d.get('duration')||null,notes:d.get('message')||null});
    if(error)throw Error(error.message);

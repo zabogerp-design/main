@@ -66,7 +66,7 @@ if(new URLSearchParams(location.search).has('advertising')){
 <main class="service-layout" id="service-list" aria-label="Service advertisements"></main><p role="status" id="status">Loading advertisements…</p>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.117.3';
-const db=createClient('https://fudujpxplvlrcwtdcaas.supabase.co','sb_publishable_cDLWnKhbvN-hPrwhbgBXcQ_dTgQApP0',{auth:{persistSession:false,detectSessionInUrl:false}});
+const db=createClient('https://pulbcpjwxliwnmkiyfhe.supabase.co','sb_publishable_ljmRZCY1QvS4G64eDgTuUQ_GfWXky0x',{auth:{persistSession:false,detectSessionInUrl:false}});
 const root=document.getElementById('service-list'),status=document.getElementById('status');
 const el=(tag,text,parent)=>{const node=document.createElement(tag);node.textContent=text??'';parent.append(node);return node};
 const safeURL=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};
